@@ -1,723 +1,421 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benelux - Инновационные IT-решения</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="benelux.png" type="image/x-icon">
-    <link rel="shortcut icon" href="benelux.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LQ0NDC5FB7"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-LQ0NDC5FB7');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benelux IT — сайты, приложения, чат-боты. Актобе, Костанай</title>
+<meta name="description" content="IT-команда Benelux из Актобе и Костаная. Сайты от 300 000 ₸, мобильные приложения, чат-боты, программы для ПК, дизайн и СММ. Оплата по этапам, поддержка после запуска.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Benelux IT — сайты, приложения, чат-боты">
+<meta property="og:description" content="IT-команда из Актобе и Костаная. Работаем по всему Казахстану.">
+<meta property="og:image" content="https://benelux-it.vercel.app/images/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://benelux-it.vercel.app/">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="JS/analytics.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Benelux IT","url":"https://benelux-it.vercel.app/",
+ "logo":"https://benelux-it.vercel.app/images/logo.png","telephone":"+7 702 947 3930","email":"benelux.aktobe@bk.ru",
+ "address":[{"@type":"PostalAddress","streetAddress":"пр. Абулхайыр хана, 52А","addressLocality":"Актобе","addressCountry":"KZ"},
+            {"@type":"PostalAddress","streetAddress":"пр. Абая, 28/1","addressLocality":"Костанай","addressCountry":"KZ"}],
+ "sameAs":["https://www.instagram.com/benelux_aqtobe","https://t.me/beneluxtech"]}
+</script>
 </head>
-
 <body>
 
-    <div class="fx-vignette" aria-hidden="true"></div>
-    <header id="header">
-        <nav>
-            <div class="nav-logo-container" onclick="scrollToTop()">
-                <img src="images/new-logo.png" alt="Benelux Logo" class="nav-logo">
-            </div>
-            
-            <div class="nav-center" id="navCenter">
-                <div class="search-bar-premium mobile-search">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="siteSearchMobile" placeholder="Поиск..." data-i18n="search_placeholder">
-                    <div id="searchDropdownMobile" class="search-dropdown"></div>
-                </div>
+<header class="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Benelux IT, на главную">
+      <img src="images/logo.png" alt="" width="28" height="38">BENELUX IT
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#services">Услуги и цены</a>
+      <a href="#works">Проекты</a>
+      <a href="#about">О нас</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="hdr-tel" href="tel:+77029473930">+7 702 947 39 30</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav">Меню</button>
+  </div>
+</header>
 
-                <ul class="nav-links">
-                    <li><a href="#home" onclick="closeMenu()" data-i18n="nav_home">Главная</a></li>
-                    <li><a href="#services" onclick="closeMenu()" data-i18n="nav_services">Услуги</a></li>
-                    <li><a href="#map" onclick="closeMenu()" data-i18n="nav_map">Карта</a></li>
-                    <li><a href="#projects" onclick="closeMenu()" data-i18n="nav_projects">Проекты</a></li>
-                    <li><a href="#team" onclick="closeMenu()" data-i18n="nav_team">Команда</a></li>
-                    <li><a href="#about" onclick="closeMenu()" data-i18n="nav_about">О нас</a></li>
-                    <li><a href="#info-hub" onclick="closeMenu()" data-i18n="nav_process">Инфо-центр</a></li>
-                    <li><a href="#testimonials" onclick="closeMenu()" data-i18n="nav_testimonials">Отзывы</a></li>
-                    <li><a href="#contact" onclick="closeMenu()" data-i18n="nav_contact">Контакты</a></li>
-                </ul>
+<nav class="mnav" id="mnav" aria-label="Меню">
+  <a href="#services">Услуги и цены</a>
+  <a href="#works">Проекты</a>
+  <a href="#about">О нас</a>
+  <a href="#calc">Калькулятор</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#contact">Контакты</a>
+  <div class="mnav-foot">
+    <a href="tel:+77029473930">+7 702 947 39 30</a>
+    <span>Актобе · Костанай</span>
+  </div>
+</nav>
 
-                <div class="language-switcher-mobile">
-                    <button class="lang-btn active" id="langRuMobile" onclick="changeLanguage('ru')">RU</button>
-                    <button class="lang-btn" id="langKkMobile" onclick="changeLanguage('kk')">ҚЗ</button>
-                    <button class="lang-btn" id="langEnMobile" onclick="changeLanguage('en')">EN</button>
-                </div>
-            </div>
+<main id="top">
 
-            <div class="nav-right-container">
-                <div class="search-bar-premium">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="siteSearch" placeholder="Поиск по сайту..." data-i18n="search_placeholder">
-                    <div id="searchDropdown" class="search-dropdown"></div>
-                </div>
-                <div class="language-switcher-desktop">
-                    <button class="lang-btn active" id="langRu" onclick="changeLanguage('ru')">RU</button>
-                    <button class="lang-btn" id="langKk" onclick="changeLanguage('kk')">ҚЗ</button>
-                    <button class="lang-btn" id="langEn" onclick="changeLanguage('en')">EN</button>
-                </div>
-            </div>
-
-            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
-
-    <section class="hero" id="home">
-        <div class="hero-watermark" aria-hidden="true">
-            <img src="images/new-logo.png" alt="Benelux Logo Watermark">
-        </div>
-        <div class="hero-content">
-            <div class="hero-layout">
-                <div class="hero-copy">
-                    <div class="hero-eyebrow" data-i18n="hero_eyebrow">Enterprise-ready IT services for bold brands
-                    </div>
-                    <h1>
-                        <span data-i18n="hero_title1">Инновационные</span>
-                        <span class="gradient-text" data-i18n="hero_title2">IT-решения</span><br>
-                        <span data-i18n="hero_title3">для вашего бизнеса</span>
-                    </h1>
-                    <p data-i18n="hero_subtitle">Создаём современные цифровые продукты, которые трансформируют индустрии
-                    </p>
-                    <div class="hero-highlights">
-                        <span data-i18n="hero_highlight1">Архитектура класса Enterprise</span>
-                        <span data-i18n="hero_highlight2">Безопасность на каждом уровне</span>
-                        <span data-i18n="hero_highlight3">Оперативная поддержка 24/7</span>
-                    </div>
-                    <div class="cta-buttons">
-                        <a href="#contact" class="btn-primary" data-i18n="hero_btn1">Начать проект</a>
-                        <a href="#services" class="btn-secondary" data-i18n="hero_btn2">Наши услуги</a>
-                    </div>
-                </div>
-
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="visual-glow"></div>
-                    <div class="visual-stack" id="heroStack">
-                        <div class="visual-card">
-                            <img class="vc-photo" src="images/11.jpg" alt="Команда Benelux">
-                            <div class="vc-overlay">
-                                <div class="vc-badge"><i class="fas fa-microchip"></i> AI Dev Team</div>
-                            </div>
-                        </div>
-
-                        <div class="visual-card">
-                            <img class="vc-photo" src="images/12.jpg" alt="Команда Benelux">
-                            <div class="vc-overlay">
-                                <div class="vc-badge"><i class="fas fa-users"></i> Benelux Culture</div>
-                            </div>
-                        </div>
-
-                        <div class="visual-card">
-                            <img class="vc-photo" src="images/13.jpg" alt="Команда Benelux">
-                            <div class="vc-overlay">
-                                <div class="vc-badge"><i class="fas fa-trophy"></i> DigiEduHack 2023</div>
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="services" id="services">
-        <h2 class="section-title"><span data-i18n="services_title1">Наши</span> <span class="gradient-text"
-                data-i18n="services_title2">услуги</span></h2>
-        <div class="services-grid bento-grid">
-            <div class="service-card bento-item bento-item--feature" onclick="openModal('web')" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop');">
-                <div class="bento-overlay"></div>
-                <div class="service-content-bento">
-                    <div class="service-top">
-                        <span class="service-badge">01</span>
-                        <span class="service-icon"><i class="fas fa-laptop-code"></i></span>
-                    </div>
-                    <h3 data-i18n="service_web_title">Веб-разработка</h3>
-                    <p class="service-desc" data-i18n="service_web_desc">Создаём высокопроизводительные веб-приложения и сайты с современным дизайном.</p>
-                </div>
-            </div>
-                        <div class="service-card bento-item bento-item--wide" onclick="openModal('desktop')" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1000&auto=format&fit=crop');">
-                <div class="bento-overlay"></div>
-                <div class="service-content-bento">
-                    <div class="service-top">
-                        <span class="service-badge">02</span>
-                        <span class="service-icon"><i class="fas fa-desktop"></i></span>
-                    </div>
-                    <h3 data-i18n="service_desktop_title">Программы для настольных ПК</h3>
-                    <p class="service-desc" data-i18n="service_desktop_desc">Разрабатываем надежные и производительные десктопные приложения для автоматизации рабочих процессов.</p>
-                </div>
-            </div>
-            <div class="service-card bento-item bento-item--wide" onclick="openModal('mobile')" style="background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1000&auto=format&fit=crop');">
-                <div class="bento-overlay"></div>
-                <div class="service-content-bento">
-                    <div class="service-top">
-                        <span class="service-badge">03</span>
-                        <span class="service-icon"><i class="fas fa-mobile-alt"></i></span>
-                    </div>
-                    <h3 data-i18n="service_mobile_title">Mobile Dev</h3>
-                    <p class="service-desc" data-i18n="service_mobile_desc">Разрабатываем интуитивные кроссплатформенные и нативные приложения для iOS и Android.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="map-section" id="map">
-        <h2 class="section-title" data-i18n="map_title">Карта</h2>
-        <p class="map-subtitle" data-i18n="map_subtitle">Наше присутствие в Казахстане</p>
-        <div class="map-layout">
-            <div class="map-visual" aria-label="Интерактивная карта Казахстана">
-                <div id="kazakhstanMap" class="leaflet-map"></div>
-                <!-- Interactive Info Card -->
-                <div class="city-info-card" id="cityCard">
-                    <button class="city-card-close" id="cityCardClose"><i class="fas fa-times"></i></button>
-                    <div class="city-card-header">
-                        <img src="" alt="City photo" class="city-card-photo" id="cityCardPhoto">
-                        <div class="city-card-fallback" id="cityCardFallback">
-                            <i class="fas fa-building"></i>
-                        </div>
-                    </div>
-                    <div class="city-card-body">
-                        <h3 id="cityCardName" class="city-card-name"></h3>
-                        <p class="city-card-detail" id="cityCardAddress"></p>
-                        <p class="city-card-detail" id="cityCardPhone"></p>
-                        <div id="cityCardDG"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="map-info">
-                <div class="map-info-grid">
-                    <div class="map-card">
-                        <h3 data-i18n="map_city_aktobe">Актобе</h3>
-                        <p data-i18n="map_aktobe_desc">Главный офис компании</p>
-                    </div>
-                    <div class="map-card">
-                        <h3 data-i18n="map_city_kostanay">Костанай</h3>
-                        <p data-i18n="map_kostanay_desc">Региональное представительство</p>
-                    </div>
-                    <div class="map-card">
-                        <h3 data-i18n="map_work_title">Работаем по всему Казахстану</h3>
-                        <p data-i18n="map_work_desc">Локальная поддержка клиентов</p>
-                    </div>
-                    <div class="map-card map-stats">
-                        <div class="stat-chip"><span>2</span> <small data-i18n="map_stat_offices">офиса</small></div>
-                        <div class="stat-chip"><span>15+</span> <small data-i18n="map_stat_clients">клиентов</small>
-                        </div>
-                        <div class="stat-chip"><span>100+</span> <small data-i18n="map_stat_projects">проектов</small>
-                        </div>
-                        <div class="stat-chip"><span>24/7</span> <small data-i18n="map_stat_support">поддержка</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="map-cta">
-                    <h3 data-i18n="map_cta_title">Свяжитесь с ближайшим офисом</h3>
-                    <a href="#contact" class="btn-primary" data-i18n="map_cta_btn">Получить консультацию</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="projects" id="projects">
-        <h2 class="section-title"><span data-i18n="projects_title1">Наши</span> <span class="gradient-text"
-                data-i18n="projects_title2">проекты</span></h2>
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterProjects(event, 'all')" data-i18n="filter_all">Все
-                проекты</button>
-            <button class="filter-btn" onclick="filterProjects(event, 'web')"
-                data-i18n="filter_web">Веб-разработка</button>
-            <button class="filter-btn" onclick="filterProjects(event, 'mobile')"
-                data-i18n="filter_mobile">Мобильные</button>
-            <!--<button class="filter-btn" onclick="filterProjects(event, 'cloud')" data-i18n="filter_cloud">Облачные</button>
-            <button class="filter-btn" onclick="filterProjects(event, 'ai')" data-i18n="filter_ai">AI/ML</button>
-            <button class="filter-btn" onclick="filterProjects(event, 'bot')" data-i18n="filter_bot">Боты</button>-->
-        </div>
-        <div class="projects-grid">
-            <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="images/1.png" alt="Фото">
-                </div>
-                <div class="project-info">
-                    <span class="project-category" data-i18n="filter_web">Веб-разработка</span>
-                    <h3>Сайт компании Kasip</h3>
-                    <p data-i18n="project_fintech_desc">Сайт для бизнес парка Kasip со встроенной платформой для
-                        прохождения курсов по бизнесу
-                    </p>
-                </div>
-            </div>
-            <div class="project-card" data-category="mobile">
-                <div class="project-image">
-                    <img src="images/2.png" alt="Фото">
-                </div>
-                <div class="project-info">
-                    <span class="project-category" data-i18n="filter_mobile">Мобильные</span>
-                    <h3>Iron Bars</h3>
-                    <p data-i18n="project_fitness_desc">Мобильное приложение для отслеживания тренировок с AI-тренером
-                    </p>
-                </div>
-            </div>
-            <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="images/3.png" alt="Фото">
-                </div>
-                <div class="project-info">
-                    <span class="project-category" data-i18n="filter_web">Веб-разработка</span>
-                    <h3>Ai-LessonPlanner</h3>
-                    <p data-i18n="project_dashboard_desc">Платформа для генерации учебного плана для проведения занятий ученикам и студентам</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">HTML/CSS/JS</span>
-                        <span class="tech-tag">Google Forms</span>
-                        <span class="tech-tag">Google Ai</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="images/5.png" alt="Фото">
-                </div>
-                <div class="project-info">
-                    <span class="project-category" data-i18n="filter_web">Веб-разработка</span>
-                    <h3>ИИ-консультант "Абитуриент"</h3>
-                    <p data-i18n="project_dashboard_desc">Голосовой ИИ-ассистент для приемной комиссии университета Жубанова</p>
-                </div>
-            </div>
-            <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="images/4.png" alt="Фото">
-                </div>
-                <div class="project-info">
-                    <span class="project-category" data-i18n="filter_web">Веб-разработка</span>
-                    <h3>Elektromaniya</h3>
-                    <p data-i18n="project_dashboard_desc">Лендинг для компании Elektromaniya</p>
-                </div>
-            </div>
-            <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="images/5.png" alt="Фото">
-                </div>
-                <div class="project-info">
-                    <span class="project-category" data-i18n="filter_web">Веб-разработка</span>
-                    <h3>Кардан Сервис</h3>
-                    <p data-i18n="project_dashboard_desc">Лендинг для компании Кардан сервис</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="team" id="team">
-        <h2 class="team-header-title">Наша <span class="gold">команда</span></h2>
-        <div class="team-grid">
-            <!-- 1. CEO -->
-            <div class="team-member">
-                <div class="team-bg-pattern bg-ceo"></div>
-                <div class="team-avatar">
-                    <img src="images/team1.jpg" alt="Kirill">
-                </div>
-                <div class="team-status"><span class="status-dot status-green" style="background:#4CAF50"></span> Строит будущее</div>
-                <div class="team-name" data-i18n="team_member1_name">Кирилл Пилипенко</div>
-                <div class="team-role" data-i18n="team_member1_role">CEO & Основатель</div>
-                <div class="team-chips">
-                    <span class="team-chip">Strategy</span>
-                    <span class="team-chip">Leadership</span>
-                </div>
-                <p class="team-bio" data-i18n="team_member1_bio">Определяет вектор развития BENELUX и формирует команду экспертов.</p>
-            </div>
-
-            <!-- 2. Co-Leader -->
-            <div class="team-member">
-                <div class="team-bg-pattern bg-mgmt"></div>
-                <div class="team-avatar">
-                    <img src="images/team2.jpg" alt="Erlan">
-                </div>
-                <div class="team-status"><span class="status-dot" style="background:#2196F3"></span> Пишет код</div>
-                <div class="team-name" data-i18n="team_member2_name">Ерлан Аймуканов</div>
-                <div class="team-role" data-i18n="team_member2_role">Главный разработчик</div>
-                <div class="team-chips">
-                    <span class="team-chip">Tech Lead</span>
-                    <span class="team-chip">Fullstack</span>
-                </div>
-                <p class="team-bio" data-i18n="team_member2_bio">Контролирует работу команды разработчиков и самостоятельно разрабатывает ключевые продукты.</p>
-            </div>
-            
-            <!-- 8. QA -->
-            <div class="team-member">
-                <div class="team-bg-pattern bg-qa"></div>
-                <div class="team-avatar">
-                    <img src="images/team7.jpg" alt="Natalya">
-                </div>
-                <div class="team-status"><span class="status-dot" style="background:#2196F3"></span> В переговорах</div>
-                <div class="team-name" data-i18n="team_member7_name">Наталья Ищенко</div>
-                <div class="team-role" data-i18n="team_member7_role">Со-руководитель</div>
-                <div class="team-chips">
-                    <span class="team-chip">Management</span>
-                    <span class="team-chip">Agile</span>
-                </div>
-                <p class="team-bio" data-i18n="team_member7_bio">Отвечает за эффективность внутренних процессов и успех проектов.</p>
-            </div>
-
-            <!-- 10. Translator -->
-            <div class="team-member">
-                <div class="team-bg-pattern bg-trans"></div>
-                <div class="team-avatar">
-                    <img src="images/team9.jpg" alt="Aknur">
-                </div>
-                <div class="team-status"><span class="status-dot" style="background:#009688"></span> Обучает модели</div>
-                <div class="team-name" data-i18n="team_member9_name">Акнур Аскарова</div>
-                <div class="team-role" data-i18n="team_member9_role">AI Specialist</div>
-                <div class="team-chips">
-                    <span class="team-chip">Machine Learning</span>
-                    <span class="team-chip">Data Science</span>
-                </div>
-                <p class="team-bio" data-i18n="team_member9_bio">Создает и внедряет интеллектуальные модели для автоматизации бизнес-процессов.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="about">
-        <div class="about-content">
-            <div class="about-text">
-                <h2><span data-i18n="about_title1">О компании</span> <span class="gradient-text">Benelux</span></h2>
-                <p data-i18n="about_text1">Мы — команда профессионалов, специализирующихся на разработке инновационных
-                    IT-решений. Наша миссия — помогать компаниям достигать своих целей через технологии.</p>
-                <p data-i18n="about_text2">С момента основания мы реализовали более 10 успешных проектов для клиентов
-                    по всему Казахстану.</p>
-            </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-number">10+</div>
-                    <div class="stat-label" data-i18n="stat_projects">Завершённых проектов</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">4</div>
-                    <div class="stat-label" data-i18n="stat_experts">Экспертов в команде</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">98%</div>
-                    <div class="stat-label" data-i18n="stat_clients">Довольных клиентов</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-label" data-i18n="stat_support">Поддержка</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="info-hub-section" id="info-hub">
-        <div class="info-hub-container">
-            <div class="info-hub-grid">
-                <!-- Left Column: Process -->
-                <div class="info-hub-column process-column">
-                    <h2 class="section-title text-left">
-                        <span data-i18n="process_title1">Наш</span>
-                        <span class="gradient-text" data-i18n="process_title2">процесс</span>
-                    </h2>
-                    <div class="pulse-timeline">
-                        <div class="pulse-step">
-                            <div class="pulse-marker">01</div>
-                            <div class="pulse-content">
-                                <h3 data-i18n="step1_title">Аналитика</h3>
-                                <p data-i18n="step1_desc">Бизнес-анализ и формирование ТЗ.</p>
-                            </div>
-                        </div>
-                        <div class="pulse-step">
-                            <div class="pulse-marker">02</div>
-                            <div class="pulse-content">
-                                <h3 data-i18n="step2_title">Прототип</h3>
-                                <p data-i18n="step2_desc">UX-логика и дизайн-концепция.</p>
-                            </div>
-                        </div>
-                        <div class="pulse-step">
-                            <div class="pulse-marker">03</div>
-                            <div class="pulse-content">
-                                <h3 data-i18n="step3_title">Разработка</h3>
-                                <p data-i18n="step3_desc">Код, API и серверная часть.</p>
-                            </div>
-                        </div>
-                        <div class="pulse-step">
-                            <div class="pulse-marker">04</div>
-                            <div class="pulse-content">
-                                <h3 data-i18n="step4_title">Запуск</h3>
-                                <p data-i18n="step4_desc">QA-тесты и перенос на продакшн.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: FAQ -->
-                <div class="info-hub-column faq-column">
-                    <h2 class="section-title text-left">
-                        <span class="gradient-text" data-i18n="faq_title">Вопросы</span>
-                    </h2>
-                    <div class="faq-list-hub">
-                        <div class="faq-item">
-                            <div class="faq-header">
-                                <span class="faq-title" data-i18n="faq_q1">Сроки разработки?</span>
-                                <span class="faq-icon"><i class="fas fa-plus"></i></span>
-                            </div>
-                            <div class="faq-body">
-                                <p data-i18n="faq_a1">Лендинг от 7 дней, сложные системы от 1 месяца.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-header">
-                                <span class="faq-title" data-i18n="faq_q2">Есть ли поддержка?</span>
-                                <span class="faq-icon"><i class="fas fa-plus"></i></span>
-                            </div>
-                            <div class="faq-body">
-                                <p data-i18n="faq_a2">Да, поддержка и мониторинг 24/7 после запуска.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-header">
-                                <span class="faq-title" data-i18n="faq_q3">Как платить?</span>
-                                <span class="faq-icon"><i class="fas fa-plus"></i></span>
-                            </div>
-                            <div class="faq-body">
-                                <p data-i18n="faq_a3">Работаем по системе 50/50 или по этапам (Milestones).</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="faq-cta-block">
-                        <div class="faq-cta-icon"><i class="fas fa-comments"></i></div>
-                        <div class="faq-cta-text">
-                            <h4 class="gradient-text">Остались вопросы?</h4>
-                            <p>Напишите нам — ответим в течение часа</p>
-                        </div>
-                        <a href="#contact" class="faq-cta-btn">Связаться <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="testimonials-section" id="testimonials">
-        <h2 class="section-title"><span data-i18n="testimonials_title1">Что говорят</span> <span class="gradient-text" data-i18n="testimonials_title2">наши клиенты</span></h2>
-        <div class="testimonials-container-premium">
-            <div class="testimonial-card-premium">
-                <div class="testimonial-content">
-                    <i class="fas fa-quote-left quote-icon"></i>
-                    <p data-i18n="testimonial1_text">Сайт оставляет очень хорошее впечатление: современный дизайн, понятная структура и удобная навигация. Информация изложена чётко и логично, легко найти нужные разделы. Видно, что сайт продуман с точки зрения пользователя. При небольшом усилении продающих акцентов и доработке деталей можно смело довести до идеального уровня.</p>
-                </div>
-                <div class="testimonial-author">
-                    <div class="author-avatar-premium">ГК</div>
-                    <div class="author-info">
-                        <h4 data-i18n="testimonial1_name">Гульдара Кенжегара</h4>
-                        <span class="author-role">Эксперт по маркетиингу, Kasip</span>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card-premium">
-                <div class="testimonial-content">
-                    <i class="fas fa-quote-left quote-icon"></i>
-                    <p data-i18n="testimonial2_text">Хочется выразить благодарность одному из разработчиков данной компании за профессионализм и отличную работу. Он с нуля создал сайт, который не только выглядит как современный лендинг, но и включает полноценную образовательную платформу. Всё работает стабильно: личные кабинеты, загрузка видеоуроков и материалов, отслеживание прогресса пользователей. Работать с ним было легко и комфортно — всегда на связи и решает задачи быстро. Спасибо за качественный результат!</p>
-                </div>
-                <div class="testimonial-author">
-                    <div class="author-avatar-premium">МБ</div>
-                    <div class="author-info">
-                        <h4 data-i18n="testimonial2_name">Меруерт Бассен</h4>
-                        <span class="author-role">Со-руководитель и финансист, Kasip</span>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card-premium">
-                <div class="testimonial-content">
-                    <i class="fas fa-quote-left quote-icon"></i>
-                    <p data-i18n="testimonial3_text">Миграция нашей инфраструктуры в облако прошла безупречно благодаря экспертизе Benelux. Производительность выросла на 300%, а расходы снизились на 40%. Рекомендую!</p>
-                </div>
-                <div class="testimonial-author">
-                    <div class="author-avatar-premium">ДП</div>
-                    <div class="author-info">
-                        <h4 data-i18n="testimonial3_name">Дмитрий Петров</h4>
-                        <span class="author-role">CTO, DataVision</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <h2 class="section-title">
-            <span data-i18n="contact_title1">Свяжитесь</span> 
-            <span class="gradient-text" data-i18n="contact_title2">с нами</span>
-        </h2>
-        <p class="contact-subtitle" data-i18n="contact_subtitle">Готовы начать ваш проект? Заполните форму, и мы свяжемся с вами в ближайшее время</p>
-        
-        <div class="contact-container-premium">
-            <form class="contact-form-premium" id="contactForm">
-                <div class="form-group-premium">
-                    <label data-i18n="form_name">Имя</label>
-                    <input type="text" id="name" required placeholder="Ваше имя">
-                </div>
-                <div class="form-group-premium">
-                    <label>Email</label>
-                    <input type="email" id="email" required placeholder="your@email.com">
-                </div>
-                <div class="form-group-premium">
-                    <label data-i18n="form_phone">Номер телефона</label>
-                    <input type="text" id="phone" required placeholder="+7 (___) ___-____">
-                </div>
-                <div class="form-group-premium">
-                    <label data-i18n="form_company">Компания</label>
-                    <input type="text" id="company" placeholder="Название компании">
-                </div>
-                <div class="form-group-premium">
-                    <label data-i18n="form_message">Сообщение</label>
-                    <textarea id="message" required placeholder="Как мы можем вам помочь?"></textarea>
-                </div>
-                <button type="submit" class="btn-primary-premium" data-i18n="form_submit">Отправить заявку</button>
-            </form>
-
-            <div class="contact-info-premium">
-                <div class="info-card-premium">
-                    <h3 class="info-title-premium">Полезная информация</h3>
-                    <div class="info-divider"></div>
-                    
-                    <div class="info-section-premium">
-                        <h4>Наши контакты</h4>
-                        <div class="info-item-premium">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Актобе, пр. Абулхайыр хана 52А</span>
-                        </div>
-                        <div class="info-item-premium">
-                            <i class="fas fa-phone-alt"></i>
-                            <span>+7 (702) 947 3930</span>
-                        </div>
-                        <div class="info-item-premium">
-                            <i class="fas fa-envelope"></i>
-                            <span>benelux.aktobe@bk.ru</span>
-                        </div>
-                    </div>
-
-                    <div class="info-section-premium">
-                        <h4>Почему мы?</h4>
-                        <div class="info-item-premium">
-                            <i class="fas fa-rocket"></i>
-                            <span>Быстрый старт проектов</span>
-                        </div>
-                        <div class="info-item-premium">
-                            <i class="fas fa-shield-alt"></i>
-                            <span>Enterprise безопасность</span>
-                        </div>
-                        <div class="info-item-premium">
-                            <i class="fas fa-headset"></i>
-                            <span>Поддержка 24/7</span>
-                        </div>
-                    </div>
-
-                    <div class="info-section-premium">
-                        <h4>Последние обновления</h4>
-                        <div class="update-chip-premium">АПРЕЛЬ 2026</div>
-                        <p class="update-text-premium">Запуск новой платформы Benelux AI Engine.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="success-message" id="successMessage" data-i18n="form_success">
-            ✅ Спасибо за заявку! Мы свяжемся с вами в ближайшее время.
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-info">
-                <div class="logo footer-logo">BENELUX</div>
-                <p class="footer-description" data-i18n="footer_desc">
-                    Мы создаем цифровые решения будущего. Инновационный подход к каждому проекту, от концепции до
-                    реализации.
-                </p>
-            </div>
-
-            <div class="footer-links">
-                <h4 data-i18n="footer_nav_title">Навигация</h4>
-                <ul>
-                    <li><a href="#hero">Главная</a></li>
-                    <li><a href="#services">Услуги</a></li>
-                    <li><a href="#projects">Проекты</a></li>
-                    <li><a href="#team">Команда</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-links">
-                <h4 data-i18n="footer_services_title">Услуги</h4>
-                <ul>
-                    <li><a href="#services">Веб-разработка</a></li>
-                    <li><a href="#services">Мобильные приложения</a></li>
-                    <li><a href="#services">AI & Machine Learning</a></li>
-                    <li><a href="#services">Аналитика данных</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-links">
-                <h4 data-i18n="footer_contact_title">Связаться</h4>
-                <div class="footer-contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>benelux.aktobe@bk.ru</span>
-                </div>
-                <div class="footer-contact-item">
-                    <i class="fas fa-phone-alt"></i>
-                    <span>+7 (702) 947 3930</span>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://www.instagram.com/benelux_aqtobe?igsh=MWJ3NTNwcTJ2bHpjaw==" class="social-link"><i
-                            class="fab fa-instagram"></i></a>
-                    <a href="https://t.me/beneluxtech" class="social-link"><i class="fab fa-telegram"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="copyright">
-                © 2026 Benelux. Все права защищены.
-            </div>
-            <div class="footer-legal">
-                <a href="#">Политика конфиденциальности</a>
-                <a href="#">Условия использования</a>
-            </div>
-            <div class="footer-watermark">
-                <img src="images/new-logo.png" alt="Benelux Watermark" class="watermark-logo">
-            </div>
-        </div>
-    </footer>
-
-    <div class="modal" id="serviceModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('serviceModal')">×</button>
-            <div id="modalBody"></div>
-        </div>
+  <!-- ===== Первый экран ===== -->
+  <section class="hero">
+    <div class="wrap hero-split">
+      <div class="hero-lead">
+        <h1>Сайты, приложения и&nbsp;чат-боты для&nbsp;бизнеса в&nbsp;Казахстане</h1>
+        <p>IT-команда из Актобе и Костаная. Ведём проект от разбора задачи до запуска, берём оплату по этапам и остаёмся на поддержке.</p>
+        <div class="hero-cta">
+            <a href="#calc" class="btn">Рассчитать стоимость <span class="arr" aria-hidden="true">→</span></a>
+            <a href="https://wa.me/77029473930?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8" class="link" target="_blank" rel="noopener" data-where="hero">Бесплатный разбор задачи в WhatsApp</a>
+          </div>
+        <p class="hero-terms">Цена фиксируется в договоре · старт с 50% суммы · можно в рассрочку</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="images/hero-team.webp" alt="Команда Benelux на хакатоне" width="1200" height="1600" fetchpriority="high">
+        <figcaption><span>Команда Benelux на хакатоне</span><span>Актобе</span></figcaption>
+      </figure>
     </div>
+  </section>
 
-    <div class="notification" id="notification"></div>
-    <div class="floating-actions">
-        <a href="https://wa.me/77029473930" class="float-btn whatsapp" target="_blank">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-        <button class="float-btn scroll-top" id="scrollTopBtn" onclick="scrollToTop()">
-            <i class="fas fa-arrow-up"></i>
-        </button>
+  <!-- ===== Услуги и цены ===== -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Услуги и цены</h2>
+        <p class="side">Это стартовые цены. Итоговую сумму фиксируем в договоре — в процессе она не вырастет, если задача не меняется</p>
+      </div>
+      <ul class="svc">
+        <li><span class="n">01</span><h3><a class="svc-link" href="sites.html">Веб-сайты</a></h3><p>Клиенты находят вас в поиске и оставляют заявки сами. <a class="link" href="sites.html">Подробнее</a></p><span class="t">от 5 дней</span><span class="p">от 300 000 ₸</span></li>
+        <li><span class="n">02</span><h3><a class="svc-link" href="apps.html">Мобильные приложения</a></h3><p>Ваш сервис всегда в телефоне клиента: заказ и оплата в пару касаний. <a class="link" href="apps.html">Подробнее</a></p><span class="t">от 3 недель</span><span class="p">от 600 000 ₸</span></li>
+        <li><span class="n">03</span><h3><a class="svc-link" href="chatbots.html">Чат-боты</a></h3><p>Отвечает клиентам ночью и в выходные — заявки не теряются. <a class="link" href="chatbots.html">Подробнее</a></p><span class="t">от 1 дня</span><span class="p">от 75 000 ₸</span></li>
+        <li><span class="n">04</span><h3>Программы для ПК</h3><p>Отчёты, учёт и автоматизация рутины под ваши процессы</p><span class="t">от 1 недели</span><span class="p">от 290 000 ₸</span></li>
+        <li><span class="n">05</span><h3>Дизайн</h3><p>Логотипы, фирменный стиль, UI/UX сайтов и приложений, креативы и презентации</p><span class="t">по задаче</span><span class="p">от 60 000 ₸</span></li>
+        <li><span class="n">06</span><h3>СММ</h3><p>Оформление профиля, ведение аккаунта, Reels и таргетированная реклама</p><span class="t">в месяц</span><span class="p">от 150 000 ₸</span></li>
+        <li><span class="n">07</span><h3>Продвижение сайтов</h3><p>2ГИС и карты, SEO, контекстная реклама в Google и Яндексе</p><span class="t">по задаче</span><span class="p">от 20 000 ₸</span></li>
+        <li><span class="n">08</span><h3>Техподдержка</h3><p>Хостинг, домен, резервные копии и правки</p><span class="t">в месяц</span><span class="p">от 25 000 ₸</span></li>
+      </ul>
+      <p class="svc-note">Полный прайс-лист пришлём в <a class="link" href="https://wa.me/77029473930?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%20%D0%BF%D1%80%D0%B0%D0%B9%D1%81-%D0%BB%D0%B8%D1%81%D1%82" target="_blank" rel="noopener">WhatsApp</a></p>
+
+      <details class="more">
+        <summary>Что входит в цену и как платить</summary>
+      <div class="value">
+        <div class="value-col">
+          <h3 class="sub-h">Что входит в цену</h3>
+          <ul class="ticks">
+            <li>Разбор задачи, техническое задание и смета по этапам</li>
+            <li>Прототип и дизайн — согласуете до того, как начнём писать код</li>
+            <li>Разработка с версией для телефонов</li>
+            <li>Тестирование и запуск</li>
+            <li>Гарантия: бесплатно исправляем ошибки после запуска, срок прописываем в договоре</li>
+          </ul>
+        </div>
+        <div class="value-col">
+          <h3 class="sub-h">Как платить комфортно</h3>
+          <ul class="ticks">
+            <li><b>Цена фиксируется в договоре.</b> Если задача не меняется, сумма не вырастет</li>
+            <li><b>50/50 или по этапам.</b> Начать можно с половины: лендинг — от 150 000 ₸ на старте</li>
+            <li><b>Рассрочка.</b> Разобьём оплату на части, условия обсудим на разборе</li>
+            <li><b>Начать с малого.</b> Сначала лендинг или MVP, а развивать — когда пойдут клиенты</li>
+          </ul>
+        </div>
+      </div>
+      </details>
+
+      <p class="budget-line">Бюджет пока небольшой? Начните с&nbsp;малого: карточка в&nbsp;2ГИС — от&nbsp;20&nbsp;000&nbsp;₸, логотип — от&nbsp;60&nbsp;000&nbsp;₸, простой бот для&nbsp;заявок — от&nbsp;75&nbsp;000&nbsp;₸. <a class="link" href="https://wa.me/77029473930?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%91%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%20%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%2C%20%D0%BF%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%20%D0%BF%D0%BE%D0%B4%D0%B5%D1%88%D0%B5%D0%B2%D0%BB%D0%B5" target="_blank" rel="noopener" data-where="budget">Подобрать вариант в&nbsp;WhatsApp</a></p>
+
+      <div class="packs">
+        <div class="pack">
+          <span class="pack-k">Пакет · если нужны заявки с рекламы</span>
+          <h3>«Сайт, который продаёт»</h3>
+          <ul><li>Лендинг</li><li>Настройка контекстной рекламы</li><li>3 месяца поддержки «Базовый»</li></ul>
+          <div class="pp"><b class="num">420 000 ₸</b><span>по отдельности 465 000 ₸</span></div>
+        </div>
+        <div class="pack">
+          <span class="pack-k">Пакет · если бизнес только открывается</span>
+          <h3>«Старт бизнеса»</h3>
+          <ul><li>Логотип</li><li>Лендинг</li><li>Telegram-бот для заявок</li></ul>
+          <div class="pp"><b class="num">390 000 ₸</b><span>по отдельности 435 000 ₸</span></div>
+        </div>
+      </div>
     </div>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="JS/map.js"></script>
-    <script src="JS/main.js"></script>
+  </section>
+
+  <!-- ===== Калькулятор ===== -->
+  <section class="sec calc" id="calc">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Калькулятор стоимости</h2>
+        <p class="side">Выберите, что нужно, — покажем ориентир по цене и сроку. Точную смету пришлём после короткого созвона</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-steps">
+          <fieldset class="cstep"><legend><span class="n">1</span>Что нужно</legend><div class="segs" data-group="kind" role="radiogroup"></div></fieldset>
+          <fieldset class="cstep"><legend><span class="n">2</span>Какой вариант</legend><div class="opts" data-group="tier"></div></fieldset>
+          <fieldset class="cstep"><legend><span class="n">3</span>Что добавить</legend><div class="opts" data-group="extra"></div></fieldset>
+        </div>
+        <aside class="calc-result" aria-live="polite">
+          <p class="cap">Ориентир по прайсу</p>
+          <p class="calc-sum num">от 300 000 ₸</p>
+          <p class="calc-term">Срок: 5–10 дней</p>
+          <ul class="calc-lines"></ul>
+          <p class="calc-note"></p>
+          <div class="calc-pay"></div>
+          <form data-lead data-source="calc" novalidate>
+            <div class="row2">
+              <div class="fld"><label for="c-name">Имя</label><input id="c-name" name="name" autocomplete="name" required></div>
+              <div class="fld"><label for="c-phone">Телефон</label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></div>
+            </div>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit"><span>Получить точную смету</span><span class="arr" aria-hidden="true">→</span></button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="calc-links"><a class="link calc-wa" href="https://wa.me/77029473930" target="_blank" rel="noopener" data-where="calc">Отправить расчёт в WhatsApp</a>
+          <a class="link calc-budget" href="https://wa.me/77029473930" target="_blank" rel="noopener" data-where="calc-budget">Не вписывается в бюджет?</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Проекты ===== -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Проекты</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр проектов">
+        <button aria-pressed="true" data-f="all">Все</button>
+        <button aria-pressed="false" data-f="web">Сайты</button>
+        <button aria-pressed="false" data-f="mobile">Приложения</button>
+        <button aria-pressed="false" data-f="ai">С ИИ</button>
+      </div>
+      <div class="works collapsed" id="works-grid">
+        <article class="work" data-cat="web">
+          <div class="img"><img src="images/work-kasip.webp" alt="Сайт компании Kasip" loading="lazy" width="960" height="540"></div>
+          <div class="meta"><h3>Kasip</h3><span class="type">Сайт</span></div>
+          <p>Корпоративный сайт финансовой компании</p>
+        </article>
+        <article class="work" data-cat="mobile ai">
+          <div class="img"><img src="images/work-ironbars.webp" alt="Приложение Iron Bars" loading="lazy" width="960" height="540"></div>
+          <div class="meta"><h3>Iron Bars</h3><span class="type">Приложение · ИИ</span></div>
+          <p>Приложение для тренировок с ИИ-тренером</p>
+        </article>
+        <article class="work" data-cat="web ai">
+          <div class="img"><img src="images/work-lessonplanner.webp" alt="Сервис AI-LessonPlanner" loading="lazy" width="960" height="540"></div>
+          <div class="meta"><h3>AI-LessonPlanner</h3><span class="type">Веб · ИИ</span></div>
+          <p>Сервис для учителей: составляет поурочный план с помощью ИИ</p>
+        </article>
+        <article class="work" data-cat="web ai">
+          <div class="img"><img src="images/work-abiturient.webp" alt="ИИ-консультант Абитуриент" loading="lazy" width="960" height="540"></div>
+          <div class="meta"><h3>«Абитуриент»</h3><span class="type">Веб · ИИ</span></div>
+          <p>ИИ-консультант, который отвечает абитуриентам на вопросы о поступлении</p>
+        </article>
+        <article class="work" data-cat="web">
+          <div class="img"><img src="images/work-elektromaniya.webp" alt="Сайт Elektromaniya" loading="lazy" width="960" height="540"></div>
+          <div class="meta"><h3>Elektromaniya</h3><span class="type">Сайт</span></div>
+          <p>Сайт магазина электротоваров</p>
+          <a class="link" href="https://elektromaniya.kz/" target="_blank" rel="noopener">elektromaniya.kz ↗</a>
+        </article>
+        <article class="work" data-cat="web">
+          <div class="img"><img src="images/work-kardan.webp" alt="Сайт Кардан Сервис" loading="lazy" width="960" height="568"></div>
+          <div class="meta"><h3>Кардан Сервис</h3><span class="type">Сайт</span></div>
+          <p>Сайт мастерской по ремонту карданных валов</p>
+          <a class="link" href="https://remontkardan.kz/" target="_blank" rel="noopener">remontkardan.kz ↗</a>
+        </article>
+      </div>
+      <button class="btn btn-quiet works-more" type="button" aria-controls="works-grid">Показать все проекты</button>
+
+      <div class="cta-strip">
+        <p>Есть похожая задача? Посчитайте стоимость за минуту или напишите нам</p>
+        <div class="cta-strip-a">
+          <a href="#calc" class="btn btn-quiet">Рассчитать стоимость</a>
+          <a href="https://wa.me/77029473930?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8" class="link" target="_blank" rel="noopener" data-where="works">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== О нас ===== -->
+  <section class="sec" id="about">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <p>Мы небольшая команда, и это плюс: вы общаетесь напрямую с теми, кто проектирует и пишет код, без посредников.</p>
+        <p>Ведём проект от задачи до запуска и остаёмся рядом после: поддерживаем, дорабатываем, развиваем.</p>
+      </div>
+      <div class="nums">
+        <div><b data-count="10" data-suffix="+">10+</b><span>проектов запущено</span></div>
+        <div><b data-count="15" data-suffix="+">15+</b><span>клиентов</span></div>
+        <div><b data-count="2">2</b><span>офиса: Актобе и Костанай</span></div>
+        <div><b data-count="4">4</b><span>человека в команде</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Процесс ===== -->
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Как работаем</h2>
+        <p class="side">Четыре этапа, оплата за каждый принятый. Всегда видно, что сделано и что дальше</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Разбор задачи</h3><p>Созваниваемся, выясняем цели, пишем техническое задание и смету</p><span class="t">1–3 дня</span></li>
+        <li><span class="n">02</span><h3>Прототип</h3><p>Показываем структуру и дизайн до того, как начнём писать код</p><span class="t">3–7 дней</span></li>
+        <li><span class="n">03</span><h3>Разработка</h3><p>Делаем продукт и показываем промежуточные версии, а не только финал</p><span class="t">от 1 недели</span></li>
+        <li><span class="n">04</span><h3>Запуск и поддержка</h3><p>Тестируем, публикуем и остаёмся на связи: правки, обновления, доработки</p><span class="t">после запуска</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Команда ===== -->
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Команда</h2>
+      </div>
+      <div class="team">
+        <div class="person"><div class="ph"><img src="images/team-kirill.webp" alt="Кирилл Пилипенко" loading="lazy" width="600" height="800"></div><h3>Кирилл Пилипенко</h3><p class="role">Основатель, CEO</p></div>
+        <div class="person"><div class="ph"><img src="images/team-natalya.webp" alt="Наталья Ищенко" loading="lazy" width="600" height="800"></div><h3>Наталья Ищенко</h3><p class="role">Со-руководитель, проекты</p></div>
+        <div class="person"><div class="ph"><img src="images/team-erlan.webp" alt="Ерлан Аймуканов" loading="lazy" width="600" height="800"></div><h3>Ерлан Аймуканов</h3><p class="role">Ведущий разработчик</p></div>
+        <div class="person"><div class="ph"><img src="images/team-aknur.webp" alt="Акнур Аскарова" loading="lazy" width="600" height="800"></div><h3>Акнур Аскарова</h3><p class="role">Специалист по ИИ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Города + глобус ===== -->
+  <section class="sec geo" id="cities">
+    <div class="wrap geo-grid">
+      <div class="geo-text">
+        <div class="sec-top">
+          <h2>Работаем по всему Казахстану</h2>
+          <p class="side">Два офиса — в Актобе и Костанае. С остальными городами работаем онлайн: созвоны, демо и поддержка в мессенджерах</p>
+        </div>
+        <ul class="cities">
+          <li><div><span class="k">Главный офис</span><h3>Актобе</h3><p>пр. Абулхайыр хана, 52А</p></div><a href="https://2gis.kz/aktobe/search/%D0%90%D0%B1%D1%83%D0%BB%D1%85%D0%B0%D0%B9%D1%8B%D1%80%20%D1%85%D0%B0%D0%BD%D0%B0%2052%D0%90" target="_blank" rel="noopener" class="link">2ГИС</a></li>
+          <li><div><span class="k">Офис</span><h3>Костанай</h3><p>пр. Абая, 28/1</p></div><a href="https://2gis.kz/kostanay/search/%D0%90%D0%B1%D0%B0%D1%8F%2028%2F1" target="_blank" rel="noopener" class="link">2ГИС</a></li>
+          <li><div><span class="k">Онлайн</span><h3>Другие города</h3><p>Астана, Алматы, Шымкент, Атырау и не только</p></div></li>
+        </ul>
+      </div>
+      <div class="kz-globe" id="kzGlobe" role="img" aria-label="Глобус: офисы Benelux в Актобе и Костанае и города Казахстана, с которыми мы работаем">
+        <div class="kz-canvas" aria-hidden="true"></div>
+        <div class="kz-pins" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Отзывы ===== -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Отзывы клиентов</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>«Benelux превзошли наши ожидания. Профессионализм, внимание к деталям и отличная коммуникация на протяжении всего проекта».</blockquote>
+          <figcaption>Гульдана Кенжегара<span>Маркетинг, Kasip</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>«Команда не просто выполнила техзадание, а предложила решения, которые заметно улучшили наш продукт».</blockquote>
+          <figcaption>Меруерт Бассен<span>Со-руководитель и финансист, Kasip</span></figcaption>
+        </figure>
+      </div>
+      <div class="cta-strip">
+        <p>Хотите так же? Начнём с бесплатного разбора задачи</p>
+        <div class="cta-strip-a">
+          <a href="#calc" class="btn btn-quiet">Рассчитать стоимость</a>
+          <a href="https://wa.me/77029473930?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8" class="link" target="_blank" rel="noopener" data-where="reviews">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Вопросы ===== -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>Вопросы</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Почему дороже, чем у фрилансера или на конструкторе?</summary><p>Вы платите не только за код. Мы фиксируем цену в договоре, работаем командой — проект не встанет, если кто-то заболел, — даём гарантию на ошибки и остаёмся на поддержке. Конструктор подойдёт для простой визитки, но заявки, оплату, интеграции и рост он не потянет.</p></details>
+        <details><summary>Можно дешевле?</summary><p>Да. Подберём вариант под ваш бюджет: уменьшим объём, а не качество. Можно начать с лендинга или MVP, оплатить 50/50 или в рассрочку, а развивать проект, когда он начнёт приносить клиентов.</p></details>
+        <details><summary>Цена может вырасти в процессе?</summary><p>Нет, если задача не меняется: сумма фиксируется в договоре. Если вы захотите добавить что-то новое, сначала согласуем доплату и только потом сделаем.</p></details>
+        <details><summary>Сколько времени занимает разработка?</summary><p>Лендинг 5–10 дней, сайт-визитка 1,5–2 недели, корпоративный сайт 3–4 недели, мобильное приложение от 3 недель. Точный срок назовём после разбора задачи.</p></details>
+        <details><summary>Как проходит оплата?</summary><p>50/50 или по этапам: вы платите за каждый согласованный и принятый этап. Можно в рассрочку — условия обсудим на разборе.</p></details>
+        <details><summary>Что входит в стоимость, а что оплачивается отдельно?</summary><p>Рекламный бюджет, аккаунты разработчика в App Store и Google Play, оплата ИИ-сервисов и WhatsApp Business API оплачиваются отдельно, по тарифам провайдеров. Всё это заранее пропишем в смете.</p></details>
+        <details><summary>Что будет после запуска?</summary><p>Можно подключить техподдержку от 25 000 ₸ в месяц: хостинг, домен и SSL, резервные копии и правки. Без поиска подрядчика при каждой проблеме.</p></details>
+        <details><summary>Вы работаете не только в Актобе?</summary><p>Да. У нас офисы в Актобе и Костанае, с остальными городами работаем онлайн.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Контакты ===== -->
+  <section class="sec contact" id="contact">
+    <div class="wrap c-grid">
+      <div>
+        <h2>Бесплатный разбор задачи</h2>
+        <p class="sub">15 минут по телефону или в WhatsApp: разберём задачу и подберём вариант под ваш бюджет. Ответим в течение часа в рабочее время</p>
+        <div class="c-direct">
+          <a href="tel:+77029473930">+7 702 947 39 30</a>
+          <a href="mailto:benelux.aktobe@bk.ru">benelux.aktobe@bk.ru</a>
+          <span class="addr">Актобе, пр. Абулхайыр хана, 52А<br>Костанай, пр. Абая, 28/1</span>
+        </div>
+        <div class="c-soc">
+          <a href="https://wa.me/77029473930" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://t.me/beneluxtech" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://www.instagram.com/benelux_aqtobe" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+
+      <form class="lead" id="lead" data-lead data-source="contact" novalidate>
+        <div class="row2">
+          <div class="fld"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="fld"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></div>
+        </div>
+        <div class="fld"><label for="f-service">Что нужно</label>
+          <select id="f-service" name="service">
+            <option>Сайт</option>
+            <option>Мобильное приложение</option>
+            <option>Чат-бот</option>
+            <option>Программа для ПК</option>
+            <option>Дизайн</option>
+            <option>СММ или продвижение</option>
+            <option>Пока не знаю, нужна консультация</option>
+          </select>
+        </div>
+        <div class="fld"><label for="f-msg">Пара слов о задаче (необязательно)</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="consent">Отправляя форму, вы соглашаетесь с <a href="#">политикой конфиденциальности</a>.</p>
+        <button class="btn" type="submit"><span>Записаться на разбор</span><span class="arr" aria-hidden="true">→</span></button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Benelux IT</span>
+    <nav aria-label="Подвал">
+      <a href="sites.html">Сайты</a><a href="apps.html">Приложения</a><a href="chatbots.html">Чат-боты</a><a href="#calc">Калькулятор</a><a href="#">Политика конфиденциальности</a>
+    </nav>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Связаться">
+  <a href="tel:+77029473930" data-where="mbar">Позвонить</a>
+  <a href="https://wa.me/77029473930" target="_blank" rel="noopener" data-where="mbar" class="mbar-wa">WhatsApp</a>
+</nav>
+
+<a class="wa" href="https://wa.me/77029473930" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="JS/main.js"></script>
+<script type="module" src="JS/calc.js"></script>
+<script type="module" src="JS/globe.js"></script>
 </body>
-
 </html>
-
