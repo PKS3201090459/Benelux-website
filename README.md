@@ -5,6 +5,7 @@
 ```
 index.html          — главная
 sites.html, apps.html, chatbots.html — страницы услуг (для рекламы и поиска)
+aktobe.html, kostanay.html — страницы городов (для местного поиска)
 css/style.css       — стили (цвета и шрифты из брендбука)
 JS/main.js          — меню, фильтр проектов, все формы заявок
 JS/calc.js          — калькулятор стоимости (цены из прайса — в начале файла)
@@ -99,3 +100,21 @@ Telegram для заявок больше не используется, но т
 
 Цены стоят в трёх местах: `JS/calc.js` (калькулятор), `index.html` (услуги и первый экран)
 и страницы услуг (`sites.html`, `apps.html`, `chatbots.html`).
+
+## SEO
+
+Что уже сделано:
+- У каждой страницы свой заголовок, описание и адрес (`canonical`).
+- Разметка для поиска (schema.org): организация, два офиса как местный бизнес с адресами, услуги с ценами, вопросы-ответы (`FAQPage`), «хлебные крошки». Проверить: search.google.com/test/rich-results
+- Страницы городов: `/aktobe` и `/kostanay` — под запросы вида «разработка сайтов Актобе».
+- `sitemap.xml` со всеми страницами, `robots.txt`.
+
+**Подключить Google Search Console:**
+1. search.google.com/search-console → **Добавить ресурс** → **Префикс URL** → `https://benelux-it.vercel.app/`.
+2. Способ подтверждения **HTML-тег**: Google покажет строку `<meta name="google-site-verification" content="…">`. Вставьте её в `<head>` файла `index.html` (или пришлите Claude — это не секрет) и выложите сайт.
+3. После подтверждения: **Файлы Sitemap** → введите `sitemap.xml` → Отправить.
+4. **Проверка URL** → вставьте адрес каждой страницы → **Запросить индексирование**.
+
+**Яндекс Вебмастер** (webmaster.yandex.ru) — то же самое: добавить сайт, подтвердить мета-тегом, указать `https://benelux-it.vercel.app/sitemap.xml`.
+
+При смене домена на свой (например, `benelux.kz`) адрес `https://benelux-it.vercel.app` нужно заменить во всех `canonical`, `og:image`, разметке, `sitemap.xml` и `robots.txt`.
