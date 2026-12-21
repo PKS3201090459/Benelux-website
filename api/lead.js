@@ -94,11 +94,18 @@ export default async function handler(req, res) {
     return send(res, 415, { ok: false, error: 'type' });
   }
 
-  const key = process.env.TRELLO_KEY;
-  const token = process.env.TRELLO_TOKEN;
-  const idList = process.env.TRELLO_LIST_ID || DEFAULT_LIST_ID;
+  // При вставке в Vercel к значению легко прилипают пробел, перенос строки или кавычки — убираем их
+  const env = name => String(process.env[name] || '').trim().replace(/^["']|["']$/g, '');
+  const key = env('TRELLO_KEY');
+  const token = env('TRELLO_TOKEN');
+  const idList = env('TRELLO_LIST_ID') || DEFAULT_LIST_ID;
   if (!key || !token) {
     console.error('Не заданы TRELLO_KEY / TRELLO_TOKEN');
+    return send(res, 500, { ok: false, error: 'config' });
+  }
+  // Ключ и токен Trello состоят только из латинских букв и цифр. Сами значения в лог не пишем.
+  if (!/^[A-Za-z0-9]+$/.test(key) || !/^[A-Za-z0-9]+$/.test(token)) {
+    console.error(`TRELLO_KEY или TRELLO_TOKEN содержит лишние символы (длина ключа ${key.length}, токена ${token.length}). Проверьте значения в Vercel.`);
     return send(res, 500, { ok: false, error: 'config' });
   }
 
@@ -175,7 +182,8 @@ export default async function handler(req, res) {
     }
     return send(res, 200, { ok: true });
   } catch (err) {
-    console.error('Ошибка отправки в Trello', err?.name || 'error');
+    // только тип ошибки и сетевой код — без текста, где мог бы оказаться заголовок с токеном
+    console.error('Ошибка отправки в Trello', err?.name || 'error', err?.cause?.code || '');
     return send(res, 502, { ok: false, error: 'network' });
   }
 }
