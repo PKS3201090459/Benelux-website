@@ -1,0 +1,6 @@
+# секреты и локальные файлы — никогда не в репозиторий
+.env
+.env.*
+.vercel
+node_modules
+!.env.example
