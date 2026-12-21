@@ -1,23 +1,45 @@
 // Серверная функция Vercel: принимает заявку с сайта и создаёт карточку в Trello
-// на доске «Benelux - Клиенты И Продажи», в списке «Новая заявка».
+// на доске «Benelux — Продажи (CRM)», в списке «1. Новая заявка» — по шаблону карточки лида с этой доски.
 //
 // Ключ и токен Trello НЕ хранятся в коде. Их задают в Vercel:
 //   Project → Settings → Environment Variables
 //     TRELLO_KEY      = API-ключ (trello.com/power-ups/admin → ваш Power-Up → API key)
 //     TRELLO_TOKEN    = токен, выданный по ссылке «Токен» рядом с ключом
 //     TRELLO_LIST_ID  = (необязательно) другой список для заявок
+//     TRELLO_LABEL_ID = (необязательно) другая метка источника
 //     ALLOWED_ORIGINS = (необязательно) свой домен, если появится, через запятую:
 //                       https://benelux.kz,https://www.benelux.kz
 // После добавления переменных сделайте Redeploy.
 
-// Список «Новая заявка» на доске «Benelux - Клиенты И Продажи» (ID не секретный)
-const DEFAULT_LIST_ID = '6b1dd2dafec99a3d506e474f';
+// Доска «Benelux — Продажи (CRM)» (ID не секретные):
+// список «1. Новая заявка» и метка «Источник: Сайт / форма»
+const DEFAULT_LIST_ID = '6b22e5a9ad09e50bd53cd056';
+const DEFAULT_LABEL_ID = '6b22e5cfe5bd6fd976806643';
 
 // Сайты, с которых принимаем заявки. Адрес самого деплоя добавляется автоматически.
 const DEFAULT_ORIGINS = ['https://benelux-it.vercel.app'];
 
-// Срок на карточке: ответить клиенту в течение часа (на сайте обещаем именно это)
+// Срок на карточке: ответить в течение 1 рабочего часа (на сайте обещаем «в течение часа в рабочее время»).
+// Рабочее время — 09:00–19:00 по Актобе (UTC+5), как в правилах доски.
 const ANSWER_WITHIN_MIN = 60;
+const WORK_START = 9, WORK_END = 19, TZ_OFFSET_H = 5;
+
+// Срок = сейчас + ANSWER_WITHIN_MIN рабочих минут. Заявка ночью → срок утром следующего дня.
+function dueInWorkingTime(now = new Date()) {
+  const H = 3600e3;
+  const local = new Date(now.getTime() + TZ_OFFSET_H * H); // «местное» время в полях UTC
+  const dayStart = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
+  let t = local.getTime();
+  let left = ANSWER_WITHIN_MIN * 60e3;
+  for (let day = dayStart; left > 0; day += 24 * H) {
+    const open = day + WORK_START * H, close = day + WORK_END * H;
+    if (t < open) t = open;
+    if (t >= close) continue;
+    const step = Math.min(left, close - t);
+    t += step; left -= step;
+  }
+  return new Date(t - TZ_OFFSET_H * H);
+}
 
 // Человек тратит на форму больше пары секунд; бот отправляет мгновенно
 const MIN_FILL_MS = 2500;
@@ -99,6 +121,7 @@ export default async function handler(req, res) {
   const key = env('TRELLO_KEY');
   const token = env('TRELLO_TOKEN');
   const idList = env('TRELLO_LIST_ID') || DEFAULT_LIST_ID;
+  const idLabel = env('TRELLO_LABEL_ID') || DEFAULT_LABEL_ID;
   if (!key || !token) {
     console.error('Не заданы TRELLO_KEY / TRELLO_TOKEN');
     return send(res, 500, { ok: false, error: 'config' });
@@ -138,24 +161,33 @@ export default async function handler(req, res) {
 
   const d = '7' + digits.slice(1);
   const phonePretty = `+${d[0]} ${d.slice(1, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9)}`;
-  const when = new Date().toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', dateStyle: 'short', timeStyle: 'short' });
+  const fmt = dt => dt.toLocaleString('ru-RU', { timeZone: 'Asia/Aqtobe', dateStyle: 'short', timeStyle: 'short' });
+  const due = dueInWorkingTime();
+  const when = fmt(new Date());
   const from = SOURCES[source] || 'сайт';
   const serviceLine = oneLine(service, LIMITS.service);
 
-  // Название карточки: имя — услуга
+  // Название карточки по шаблону доски: «<Компания / имя> — <что хотят>»
   const cardName = `${cleanName} — ${serviceLine || 'заявка с сайта'}`;
 
+  // Описание по шаблону карточки лида с доски «Benelux — Продажи (CRM)».
+  // Что сайт не знает (компания, ЛПР, срок) — остаётся для заполнения после звонка.
   const desc = [
-    `**Телефон:** ${phonePretty}`,
-    `**WhatsApp:** https://wa.me/${d}`,
+    `**Источник:** Сайт / форма — ${from}`,
+    `**Контакт:** ${md(name, LIMITS.name)}, тел./WhatsApp: ${phonePretty} — https://wa.me/${d}`,
+    `**Компания и сфера:** `,
+    `**Задача клиента (своими словами):** ${md(message, LIMITS.message) || '—'}`,
+    `**Тип услуги:** ${md(service, LIMITS.service) || '—'}`,
+    `**Бюджет:** не назван${estimate ? ` / ориентир из калькулятора: ${md(estimate, LIMITS.estimate)}` : ''}`,
+    `**Желаемый срок:** `,
+    `**ЛПР (кто принимает решение):** `,
+    `**Следующий шаг:** связаться с клиентом и провести бесплатный разбор задачи`,
+    `**Дата повторного контакта:** ${fmt(due)} — срок (due) карточки`,
+    `**Ответственный:** назначить участником карточки`,
     '',
-    `**Услуга:** ${md(service, LIMITS.service) || '—'}`,
-    `**Сообщение:** ${md(message, LIMITS.message) || '—'}`,
-    estimate ? `**Ориентир из калькулятора:** ${md(estimate, LIMITS.estimate)}` : null,
-    '',
-    `**Откуда:** ${from}`,
-    `**Когда:** ${when} (Казахстан)`,
-  ].filter(l => l !== null).join('\n');
+    '---',
+    `Заявка с сайта: ${when} (Актобе)`,
+  ].join('\n');
 
   try {
     // Ключ и токен — в заголовке, а не в адресе: адреса запросов могут попадать в логи
@@ -168,10 +200,11 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         idList,
+        idLabels: [idLabel],
         name: cardName,
         desc,
         pos: 'top',
-        due: new Date(Date.now() + ANSWER_WITHIN_MIN * 60 * 1000).toISOString(),
+        due: due.toISOString(),
       }),
       signal: AbortSignal.timeout(8000),
     });
