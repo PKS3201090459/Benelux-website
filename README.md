@@ -10,6 +10,7 @@ css/style.css       — стили (цвета и шрифты из брендб
 JS/main.js          — меню, фильтр проектов, все формы заявок
 JS/calc.js          — калькулятор стоимости (цены из прайса — в начале файла)
 JS/analytics.js     — Google Analytics и Яндекс Метрика, цели
+JS/qr-counter.js    — счётчик посетителей из QR-кодов (приложение QR-аналитики)
 images/             — фото и скриншоты в WebP, og.jpg для превью ссылок
 vercel.json         — короткие адреса (/sites вместо /sites.html)
 robots.txt, sitemap.xml — для поисковиков
